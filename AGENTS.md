@@ -29,9 +29,6 @@ Flow centrally in skill `build-verify` (repo `agents-skills`, `.agents/rules/bui
 ## Naming Pattern Spec
 Default `{date}_{custom}_{seq}` (dialog-editable; `{date}`/`<fmt>` via `LrDate.timeToUserFormat`, `{custom}` shared by all stacks, `{seq}` per-stack zero-padded configurable width/start — detail `docs/agents/naming-pattern.md`). **Extension preserved automatically per file** (Lightroom appends it); NOT part of pattern.
 
-## CodeGraph
-If `.codegraph/` exists use it (MCP `codegraph_explore`/CLI `codegraph explore`) instead of grep+Read; without it use built-in tools and never run `codegraph init` yourself. `.githooks/pre-commit` (`codegraph sync -q`, fails open, never blocking); activate once per clone: `git config core.hooksPath .githooks`.
-
 ## Rules only, no decisions
 Rules only for any work here; decisions/history to `README.md`/project docs (no `docs/`/`features/` contract tree here — only `docs/agents/` detail), open points to `AGENTS.todo.md`, finished work to git history.
 
