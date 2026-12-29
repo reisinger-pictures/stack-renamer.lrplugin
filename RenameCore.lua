@@ -118,12 +118,17 @@ local function performRename(catalog, plan, metaField)
         local errors = {}
         local prepared = 0
         local done = 0
+        local canceled = false
 
         for _, entry in ipairs(plan) do
             local members = entry.members or entry.group.photos
             local perPhoto = entry.perPhotoBases or entry.perPhoto or nil
             for _, photo in ipairs(members) do
                 if photo:getRawMetadata("isVirtualCopy") ~= true then
+                    if progress:isCanceled() then
+                        canceled = true
+                        break
+                    end
                     done = done + 1
                     local fileName = photo:getFormattedMetadata("fileName") or "?"
                     local base = entry.base
@@ -141,10 +146,16 @@ local function performRename(catalog, plan, metaField)
                         end
                     end
                     progress:setPortionComplete(done, total)
-                    if progress:isCanceled() then break end
+                    if progress:isCanceled() then
+                        canceled = true
+                        break
+                    end
                 end
             end
-            if progress:isCanceled() then break end
+            if canceled or progress:isCanceled() then
+                canceled = true
+                break
+            end
         end
         progress:done()
 
@@ -161,6 +172,16 @@ local function performRename(catalog, plan, metaField)
                     .. "' beim Umbenennen zu '_' machen und damit den Basisnamen "
                     .. "verlieren. Erst den Fehler beheben und erneut vorbereiten.",
                 kind = "critical",
+            }
+        elseif canceled and done < total then
+            summary = {
+                title = "Vorbereitung abgebrochen",
+                msg = prepared .. " von " .. total .. " Datei(en) wurden vorbereitet.\n\n"
+                    .. "WICHTIG: F2 jetzt nicht ausführen. Die übrigen Fotos "
+                    .. "haben möglicherweise alte oder leere Namen im Feld '"
+                    .. fieldLabel .. "'. Vorbereitung vollständig wiederholen "
+                    .. "oder den Vorgang in Lightroom rückgängig machen.",
+                kind = "warning",
             }
         elseif prepared > 0 then
             summary = {
