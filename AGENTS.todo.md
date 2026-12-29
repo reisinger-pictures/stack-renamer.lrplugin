@@ -4,6 +4,9 @@ Actionable tasks for the Stack Renamer Lightroom plugin. Build Agent owns this f
 confirmed by an independent verifier subagent are removed. Source plan:
 `/Users/florianreisinger/.opencode/plan/stack-renamer-plugin.md`.
 
+## Manual verification pending — cancellation handling (#5)
+- Restart Lightroom Classic after installing the changed plugin. In a disposable catalog select multiple files, cancel midway through preparation, and check that the warning reports the partial count without instructing F2. Undo must revert the single preparation step. Complete preparation normally and confirm the usual F2 instructions remain. Do not test against original production files.
+
 ## Status
 - **Bug 1 + Bug 2 GELÖST und vom User in Lightroom bestätigt (2026-09-28, „hat geklappt").** Siehe
   "Behobene Bugs" unten. Der LR-getestete Stand ist gesondert committet, damit er nachvollziehbar
